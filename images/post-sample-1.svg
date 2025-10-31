@@ -1,0 +1,41 @@
+<svg width="1200" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="postBg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#34495e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2c3e50;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#postBg1)"/>
+
+  <!-- Grid Pattern -->
+  <g opacity="0.1">
+    <line x1="0" y1="150" x2="1200" y2="150" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="300" x2="1200" y2="300" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="450" x2="1200" y2="450" stroke="white" stroke-width="1"/>
+    <line x1="300" y1="0" x2="300" y2="600" stroke="white" stroke-width="1"/>
+    <line x1="600" y1="0" x2="600" y2="600" stroke="white" stroke-width="1"/>
+    <line x1="900" y1="0" x2="900" y2="600" stroke="white" stroke-width="1"/>
+  </g>
+
+  <!-- Main Visual Element -->
+  <g transform="translate(400, 150)">
+    <!-- Chart/Graph representation -->
+    <rect x="0" y="200" width="60" height="100" fill="white" opacity="0.3"/>
+    <rect x="80" y="120" width="60" height="180" fill="white" opacity="0.5"/>
+    <rect x="160" y="80" width="60" height="220" fill="white" opacity="0.7"/>
+    <rect x="240" y="50" width="60" height="250" fill="white" opacity="0.9"/>
+
+    <!-- Trend line -->
+    <polyline points="30,250 110,170 190,130 270,100" fill="none" stroke="#3498db" stroke-width="4"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="480" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle">
+    Professional Blog Post
+  </text>
+  <text x="600" y="530" font-family="Arial, sans-serif" font-size="28" fill="white" text-anchor="middle" opacity="0.8">
+    Expert Analysis &amp; Insights
+  </text>
+</svg>

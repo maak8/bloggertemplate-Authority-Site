@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie' b:templateVersion='1.3.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:skin><![CDATA[
+  /* ========================================
+     Authority Site Template - Professional Design
+     ======================================== */
+
+  /* CSS Variables for Easy Customization */
+  :root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --text-color: #333;
+    --light-gray: #ecf0f1;
+    --border-color: #ddd;
+    --white: #ffffff;
+    --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-heading: Georgia, 'Times New Roman', serif;
+    --max-width: 1200px;
+    --sidebar-width: 320px;
+  }
+
+  /* Reset & Base Styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-color);
+    background: var(--light-gray);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  a:hover {
+    color: var(--accent-color);
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+  }
+
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.75rem; }
+  h4 { font-size: 1.5rem; }
+
+  p {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Container */
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header Styles */
+  .header-wrapper {
+    background: var(--white);
+    border-bottom: 3px solid var(--primary-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+  }
+
+  .site-branding {
+    flex: 1;
+  }
+
+  .site-title {
+    font-size: 2rem;
+    margin: 0;
+    color: var(--primary-color);
+  }
+
+  .site-title a {
+    color: var(--primary-color);
+  }
+
+  .site-description {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+
+  /* Navigation */
+  .main-navigation {
+    background: var(--primary-color);
+  }
+
+  .nav-menu {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .nav-menu li {
+    position: relative;
+  }
+
+  .nav-menu a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--white);
+    font-weight: 500;
+    transition: background 0.3s ease;
+  }
+
+  .nav-menu a:hover {
+    background: var(--secondary-color);
+    color: var(--white);
+  }
+
+  /* Featured Section */
+  .featured-section {
+    background: var(--white);
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+  }
+
+  .featured-posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .featured-post {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .featured-post:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  .featured-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+  }
+
+  .featured-content {
+    padding: 1.5rem;
+  }
+
+  .featured-category {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-title a {
+    color: var(--primary-color);
+  }
+
+  .featured-excerpt {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Main Content Layout */
+  .content-wrapper {
+    padding: 2rem 0;
+  }
+
+  .main-content-area {
+    display: grid;
+    grid-template-columns: 1fr var(--sidebar-width);
+    gap: 3rem;
+  }
+
+  /* Posts */
+  .post {
+    background: var(--white);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+
+  .post-thumbnail {
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .post-thumbnail img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .post:hover .post-thumbnail img {
+    transform: scale(1.05);
+  }
+
+  .post-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  .post-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .post-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .post-title a {
+    color: var(--primary-color);
+  }
+
+  .post-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .read-more {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 2rem;
+    background: var(--secondary-color);
+    color: var(--white);
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+  }
+
+  .read-more:hover {
+    background: var(--accent-color);
+    color: var(--white);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+  }
+
+  .widget {
+    background: var(--white);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+
+  .widget-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  .widget ul {
+    list-style: none;
+  }
+
+  .widget ul li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .widget ul li:last-child {
+    border-bottom: none;
+  }
+
+  .widget ul li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);
+  }
+
+  .widget ul li a:hover {
+    color: var(--secondary-color);
+    padding-left: 5px;
+  }
+
+  /* Popular Posts Widget */
+  .popular-post {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .popular-post:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .popular-post-thumb {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .popular-post-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .popular-post-content {
+    flex: 1;
+  }
+
+  .popular-post-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .popular-post-date {
+    font-size: 0.85rem;
+    color: #999;
+  }
+
+  /* Footer */
+  .footer-wrapper {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 3rem 0 1rem;
+    margin-top: 4rem;
+  }
+
+  .footer-widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer-widget h3 {
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+  }
+
+  .footer-widget ul {
+    list-style: none;
+  }
+
+  .footer-widget ul li {
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-widget a {
+    color: rgba(255,255,255,0.8);
+  }
+
+  .footer-widget a:hover {
+    color: var(--white);
+  }
+
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Pagination */
+  .blog-pager {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .blog-pager a {
+    padding: 0.75rem 1.5rem;
+    background: var(--white);
+    border: 2px solid var(--secondary-color);
+    border-radius: 4px;
+    color: var(--secondary-color);
+    font-weight: 600;
+  }
+
+  .blog-pager a:hover {
+    background: var(--secondary-color);
+    color: var(--white);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .main-content-area {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      position: static;
+    }
+
+    .featured-posts {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .site-header {
+      flex-direction: column;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .nav-menu {
+      flex-direction: column;
+    }
+
+    .nav-menu a {
+      text-align: center;
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+
+    .post {
+      padding: 1.5rem;
+    }
+
+    .featured-posts {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-widgets {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Utility Classes */
+  .text-center { text-align: center; }
+  .mt-1 { margin-top: 1rem; }
+  .mt-2 { margin-top: 2rem; }
+  .mb-1 { margin-bottom: 1rem; }
+  .mb-2 { margin-bottom: 2rem; }
+  ]]></b:skin>
+</head>
+
+<body>
+  <!-- Header -->
+  <div class='header-wrapper'>
+    <div class='container'>
+      <header class='site-header'>
+        <div class='site-branding'>
+          <h1 class='site-title'>
+            <a expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+          </h1>
+          <p class='site-description'>Your Authority Site - Expert Knowledge &amp; Insights</p>
+        </div>
+      </header>
+    </div>
+
+    <!-- Navigation -->
+    <nav class='main-navigation'>
+      <div class='container'>
+        <ul class='nav-menu'>
+          <li><a expr:href='data:blog.homepageUrl'>Home</a></li>
+          <li><a href='#'>Articles</a></li>
+          <li><a href='#'>Guides</a></li>
+          <li><a href='#'>Resources</a></li>
+          <li><a href='#'>About</a></li>
+          <li><a href='#'>Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Featured Section -->
+  <div class='featured-section'>
+    <div class='container'>
+      <h2 class='text-center mb-2'>Featured Articles</h2>
+      <div class='featured-posts'>
+        <article class='featured-post'>
+          <img alt='Featured Article 1' class='featured-image' src='https://via.placeholder.com/400x250/3498db/ffffff?text=Featured+Article+1'/>
+          <div class='featured-content'>
+            <span class='featured-category'>Industry Insights</span>
+            <h3 class='featured-title'>
+              <a href='#'>The Complete Guide to Building Authority in Your Niche</a>
+            </h3>
+            <p class='featured-excerpt'>
+              Learn proven strategies to establish yourself as a trusted authority and build credibility in your industry.
+            </p>
+          </div>
+        </article>
+
+        <article class='featured-post'>
+          <img alt='Featured Article 2' class='featured-image' src='https://via.placeholder.com/400x250/e74c3c/ffffff?text=Featured+Article+2'/>
+          <div class='featured-content'>
+            <span class='featured-category'>Best Practices</span>
+            <h3 class='featured-title'>
+              <a href='#'>10 Essential Strategies for Content Excellence</a>
+            </h3>
+            <p class='featured-excerpt'>
+              Discover the key strategies that separate average content from exceptional, authority-building content.
+            </p>
+          </div>
+        </article>
+
+        <article class='featured-post'>
+          <img alt='Featured Article 3' class='featured-image' src='https://via.placeholder.com/400x250/2ecc71/ffffff?text=Featured+Article+3'/>
+          <div class='featured-content'>
+            <span class='featured-category'>Expert Tips</span>
+            <h3 class='featured-title'>
+              <a href='#'>How to Create In-Depth, Research-Backed Articles</a>
+            </h3>
+            <p class='featured-excerpt'>
+              Master the art of creating comprehensive, well-researched content that establishes your expertise.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class='content-wrapper'>
+    <div class='container'>
+      <div class='main-content-area'>
+        <!-- Blog Posts -->
+        <main class='blog-posts'>
+          <b:section class='main' id='main' showaddelement='yes'>
+            <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' visible='true'>
+              <b:includable id='main' var='top'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='post'>
+                    <b:if cond='data:post.firstImageUrl'>
+                      <div class='post-thumbnail'>
+                        <a expr:href='data:post.url'>
+                          <img expr:alt='data:post.title' expr:src='data:post.firstImageUrl'/>
+                        </a>
+                      </div>
+                    </b:if>
+
+                    <div class='post-meta'>
+                      <span class='post-date'>
+                        <data:post.dateHeader/>
+                      </span>
+                      <span class='post-author'>
+                        By <data:post.author/>
+                      </span>
+                    </div>
+
+                    <h2 class='post-title'>
+                      <a expr:href='data:post.url'><data:post.title/></a>
+                    </h2>
+
+                    <div class='post-body'>
+                      <data:post.snippet/>
+                    </div>
+
+                    <a class='read-more' expr:href='data:post.url'>Continue Reading →</a>
+                  </article>
+                </b:loop>
+
+                <!-- Pagination -->
+                <b:include name='nextprev'/>
+              </b:includable>
+
+              <b:includable id='nextprev'>
+                <div class='blog-pager' id='blog-pager'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a class='newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'>← Newer Posts</a>
+                  </b:if>
+                  <b:if cond='data:olderPageUrl'>
+                    <a class='older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'>Older Posts →</a>
+                  </b:if>
+                </div>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class='sidebar'>
+          <b:section class='sidebar' id='sidebar' showaddelement='yes'>
+            <!-- About Widget -->
+            <b:widget id='HTML1' locked='false' title='About This Site' type='HTML' visible='true'>
+              <b:includable id='main'>
+                <div class='widget'>
+                  <h3 class='widget-title'><data:title/></h3>
+                  <div class='widget-content'>
+                    <p>Welcome to our authority site dedicated to providing expert knowledge, in-depth guides, and valuable insights. We're committed to delivering high-quality, research-backed content.</p>
+                  </div>
+                </div>
+              </b:includable>
+            </b:widget>
+
+            <!-- Popular Posts Widget -->
+            <b:widget id='PopularPosts1' locked='false' title='Popular Articles' type='PopularPosts' visible='true'>
+              <b:includable id='main'>
+                <div class='widget'>
+                  <h3 class='widget-title'><data:title/></h3>
+                  <div class='widget-content'>
+                    <b:loop values='data:posts' var='post'>
+                      <div class='popular-post'>
+                        <b:if cond='data:post.thumbnail'>
+                          <div class='popular-post-thumb'>
+                            <img expr:alt='data:post.title' expr:src='data:post.thumbnail'/>
+                          </div>
+                        </b:if>
+                        <div class='popular-post-content'>
+                          <h4 class='popular-post-title'>
+                            <a expr:href='data:post.url'><data:post.title/></a>
+                          </h4>
+                          <span class='popular-post-date'><data:post.date/></span>
+                        </div>
+                      </div>
+                    </b:loop>
+                  </div>
+                </div>
+              </b:includable>
+            </b:widget>
+
+            <!-- Categories Widget -->
+            <b:widget id='Label1' locked='false' title='Categories' type='Label' visible='true'>
+              <b:includable id='main'>
+                <div class='widget'>
+                  <h3 class='widget-title'><data:title/></h3>
+                  <div class='widget-content'>
+                    <ul>
+                      <b:loop values='data:labels' var='label'>
+                        <li>
+                          <a expr:href='data:label.url'>
+                            <span><data:label.name/></span>
+                            <span>(<data:label.count/>)</span>
+                          </a>
+                        </li>
+                      </b:loop>
+                    </ul>
+                  </div>
+                </div>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class='footer-wrapper'>
+    <div class='container'>
+      <div class='footer-widgets'>
+        <div class='footer-widget'>
+          <h3>About</h3>
+          <p>Building authority through expert knowledge and comprehensive guides. Your trusted source for industry insights.</p>
+        </div>
+
+        <div class='footer-widget'>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href='#'>Home</a></li>
+            <li><a href='#'>About Us</a></li>
+            <li><a href='#'>Contact</a></li>
+            <li><a href='#'>Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class='footer-widget'>
+          <h3>Categories</h3>
+          <ul>
+            <li><a href='#'>Industry Insights</a></li>
+            <li><a href='#'>Best Practices</a></li>
+            <li><a href='#'>Expert Tips</a></li>
+            <li><a href='#'>Guides</a></li>
+          </ul>
+        </div>
+
+        <div class='footer-widget'>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href='#'>Facebook</a></li>
+            <li><a href='#'>Twitter</a></li>
+            <li><a href='#'>LinkedIn</a></li>
+            <li><a href='#'>RSS Feed</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class='footer-bottom'>
+        <p>© <data:blog.title/> - All Rights Reserved. Designed for Authority &amp; Excellence.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
